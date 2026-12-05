@@ -37,3 +37,15 @@ resource "aws_s3_object" "my_object" {
   source = "./my_file.txt"
   etag   = filemd5("./my_file.txt")
 }
+
+resource "aws_db_instance" "my_db" {
+  allocated_storage    = 10
+  db_name              = "mydb"
+  engine               = "mysql"
+  engine_version       = "8.0"
+  instance_class       = "db.t3.micro"
+  username             = "foo"
+  password             = "foobarbaz"
+  parameter_group_name = "default.mysql8.0"
+  skip_final_snapshot  = true
+}
