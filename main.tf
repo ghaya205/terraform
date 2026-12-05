@@ -30,3 +30,10 @@ resource "aws_s3_bucket" "my_bucket" {
     Name = "My bucket"
   }
 }
+
+resource "aws_s3_object" "my_object" {
+  bucket = aws_s3_bucket.my_bucket.id
+  key    = "my_file.txt"
+  source = "./my_file.txt"
+  etag   = filemd5("./my_file.txt")
+}
